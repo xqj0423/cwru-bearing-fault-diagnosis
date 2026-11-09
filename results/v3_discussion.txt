@@ -1,0 +1,24 @@
+========== V3 DISCUSSION ==========
+Device=cuda | EPOCHS=25 | SEEDS=3 | wall=3.8 min
+Best method by mean cross-load accuracy: dual_adabn
+
+Per-method mean cross-load accuracy:
+  time          mean_acc=0.9223  3HP=0.9042  unlabeled_target=False
+  dual          mean_acc=0.9304  3HP=0.8916  unlabeled_target=False
+  dual_adabn    mean_acc=0.9622  3HP=0.9463  unlabeled_target=True <-- best
+  dann          mean_acc=0.8587  3HP=0.8440  unlabeled_target=True
+
+Honesty notes:
+- Model selection / early-best checkpoint uses ONLY 0 HP validation accuracy.
+- Test loads 1/2/3 HP never influence hyperparameters or checkpoint choice.
+- AdaBN uses unlabeled target windows at test time (no labels).
+- DANN uses unlabeled pooled target windows during training (no class labels).
+- Methods marked unlabeled_target=no are purely source-trained.
+
+Limitations:
+- CWRU is a clean lab dataset; real machines have stronger noise/nonstationarity.
+- Envelope spectrum assumes impact modulation; not all industrial faults look like CWRU.
+- AdaBN/DANN need target unlabeled samples at deploy time (domain access).
+- Overlapping train windows still used on 0 HP; tests are non-overlapping and cross-load.
+- With few seeds, variance estimates are rough; report mean±std carefully.
+===================================

@@ -1,0 +1,18 @@
+
+========== PORTFOLIO CONCLUSION ==========
+Model           : WDCNN 1D-CNN
+Train condition : 0 HP only (~1797 rpm)
+Val best (0 HP) : 1.0000
+Baseline (random segment split @ 0 HP): 1.0000
+  ^ inflated risk due to overlapping-window leakage
+
+Cross-load test (non-overlapping windows):
+  1 HP (~1772 rpm): acc=0.9531  macro-F1=0.9336
+  2 HP (~1750 rpm): acc=0.9622  macro-F1=0.9486
+  3 HP (~1730 rpm): acc=0.8479  macro-F1=0.8291
+  Mean cross-load accuracy : 0.9210
+  Mean cross-load macro-F1 : 0.9037
+
+Epochs=30  Train_time=21.1s  Device=cuda
+Outputs -> /kaggle/working
+==========================================

@@ -1,0 +1,25 @@
+# data & weights
+data/
+cwru_data/
+*.mat
+outputs/
+*.pt
+*.pth
+*.ckpt
+
+# python / jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# local logs
+*.log
